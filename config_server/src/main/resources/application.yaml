@@ -1,0 +1,25 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/DK-Ivanov-Pet/distributed-order-inventory-config.git
+          default-label: master
+          clone-on-start: true
+          force-pull: true
+          timeout: 10
+          search-paths: ""
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
