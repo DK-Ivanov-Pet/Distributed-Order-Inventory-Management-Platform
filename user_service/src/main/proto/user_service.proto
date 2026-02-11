@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package user_service;
+
+option java_multiple_files = true;
+option java_package = "org.study.grpc.user_service";
+option java_outer_classname = "UserServiceProto";
+
+
+service UserService {
+  rpc userExists(UserExistsRequest) returns (UserExistsResponse);
+  rpc getDefaultUserAddress(GetUserAddressRequest) returns (GetUserAddressResponse);
+}
+
+message UserExistsRequest {
+  int64 user_id = 1;
+}
+
+message UserExistsResponse {
+  bool exists = 1;
+}
+
+message GetUserAddressRequest {
+  int64 user_id = 1;
+}
+
+message GetUserAddressResponse {
+  string address_line = 1;
+  string city = 2;
+  string postal_code = 3;
+  string country = 4;
+}

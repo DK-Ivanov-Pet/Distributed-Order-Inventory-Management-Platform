@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package product;
+
+option java_multiple_files = true;
+
+option java_package = "org.study.grpc.product";
+
+option java_outer_classname = "ProductServiceProto";
+
+service ProductService {
+  rpc GetProductById(ProductRequest) returns (ProductResponse);
+}
+
+message ProductRequest {
+  int64 id = 1;
+}
+
+message ProductResponse {
+  string price = 1;
+  string name = 2;
+}
