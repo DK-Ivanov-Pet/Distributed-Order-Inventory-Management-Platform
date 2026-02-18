@@ -7,6 +7,9 @@ import org.study.entity.util.Currency;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * DTO с данными созданного или полученного заказа.
+ */
 @Data
 @AllArgsConstructor
 public class OrderDtoRs {

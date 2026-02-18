@@ -10,6 +10,10 @@ import org.study.entity.util.Currency;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * HATEOAS-модель заказа.
+ * Используется для представления данных заказа с ссылками.
+ */
 @Getter
 @Setter
 public class OrderModel extends RepresentationModel<OrderModel> {

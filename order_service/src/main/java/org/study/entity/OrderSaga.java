@@ -21,6 +21,10 @@ import org.study.entity.util.OrderSagaStatus;
 
 import java.time.Instant;
 
+/**
+ * Сущность саги заказа.
+ * Используется для управления распределенной транзакцией.
+ */
 @Entity
 @Table(name = "order_saga")
 @Getter

@@ -20,6 +20,10 @@ import org.study.entity.util.EventType;
 
 import java.time.Instant;
 
+/**
+ * Сущность события заказа.
+ * Отражает изменения состояния заказа.
+ */
 @Entity
 @Table(name = "order_event")
 @Getter

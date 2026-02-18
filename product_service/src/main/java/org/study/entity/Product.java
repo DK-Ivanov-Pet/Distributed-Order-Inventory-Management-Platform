@@ -26,6 +26,11 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 
+/**
+ * Агрегат Product.
+ * Представляет товар в каталоге.
+ * Содержит категорию, атрибуты и статус жизненного цикла.
+ */
 @Entity
 @Table(name = "product")
 @Getter

@@ -9,7 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -19,6 +18,10 @@ import org.study.entity.util.WarehousStatus;
 import java.time.Instant;
 import java.util.List;
 
+/**
+ * Сущность склада.
+ * Содержит информацию о складе и связанных складских позициях.
+ */
 @Entity
 @Table(name = "warehouse")
 @Getter

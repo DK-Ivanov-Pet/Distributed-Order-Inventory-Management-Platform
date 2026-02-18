@@ -9,12 +9,21 @@ import org.study.dto.UserAddressDtoRs;
 import org.study.hateoas.link.UserAddressLinkFactory;
 import org.study.hateoas.model.UserAddressModel;
 
+/**
+ * Ассемблер HATEOAS-моделей для адресов пользователя.
+ * Добавляет навигационные ссылки.
+ */
 @Component
 @RequiredArgsConstructor
 public class UserAddressModelAssembler implements RepresentationModelAssembler<UserAddressDtoRs, UserAddressModel> {
 
     private final UserAddressLinkFactory linkFactory;
 
+    /**
+     * Создаёт модель операции с набором ссылок.
+     *
+     * @return модель с ссылками
+     */
     public RepresentationModel<?> toOperation() {
         RepresentationModel<?> model = new RepresentationModel();
 
@@ -25,6 +34,12 @@ public class UserAddressModelAssembler implements RepresentationModelAssembler<U
         return model;
     }
 
+    /**
+     * Преобразует DTO адреса в HATEOAS-модель.
+     *
+     * @param entity DTO адреса
+     * @return модель адреса
+     */
     public UserAddressModel toModel(UserAddressDtoRs entity) {
         UserAddressModel model = new UserAddressModel(entity);
 
@@ -35,6 +50,12 @@ public class UserAddressModelAssembler implements RepresentationModelAssembler<U
         return model;
     }
 
+    /**
+     * Преобразует коллекцию DTO в коллекционную модель.
+     *
+     * @param entities список DTO
+     * @return коллекционная модель
+     */
     @Override
     public CollectionModel<UserAddressModel> toCollectionModel(Iterable<? extends UserAddressDtoRs> entities) {
         CollectionModel<UserAddressModel> models = RepresentationModelAssembler.super.toCollectionModel(entities);

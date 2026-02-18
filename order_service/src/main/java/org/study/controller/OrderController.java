@@ -20,6 +20,10 @@ import org.study.service.OrderApplicationService;
 
 import java.util.List;
 
+/**
+ * REST-контроллер для управления заказами.
+ * Позволяет создавать, отменять и получать заказы.
+ */
 @RestController
 @RequestMapping("/orders")
 @RequiredArgsConstructor
@@ -28,24 +32,47 @@ public class OrderController {
     private final OrderApplicationService orderApplicationService;
     private final OrderModelAssembler assembler;
 
+    /**
+     * Создает новый заказ.
+     *
+     * @param dto данные для создания заказа
+     * @return созданный заказ
+     */
     @PostMapping
     public ResponseEntity<OrderModel> create(@RequestBody OrderDtoRq dto) {
         OrderDtoRs orderDtoRs = orderApplicationService.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(assembler.toModel(orderDtoRs));
     }
 
+    /**
+     * Отменяет заказ по идентификатору.
+     *
+     * @param id идентификатор заказа
+     * @return ответ без содержимого
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<RepresentationModel<?>> cancel(@PathVariable long id) {
         orderApplicationService.cancelById(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body(assembler.toOperation());
     }
 
+    /**
+     * Возвращает заказ по идентификатору.
+     *
+     * @param id идентификатор заказа
+     * @return данные заказа
+     */
     @GetMapping("/{id}")
     public ResponseEntity<OrderModel> findById(@PathVariable long id) {
         OrderDtoRs dtoRs = orderApplicationService.findById(id);
         return ResponseEntity.ok(assembler.toModel(dtoRs));
     }
 
+    /**
+     * Возвращает список всех заказов.
+     *
+     * @return коллекция заказов
+     */
     @GetMapping
     public ResponseEntity<CollectionModel<OrderModel>> findAll() {
         List<OrderDtoRs> allOrders = orderApplicationService.findAll();

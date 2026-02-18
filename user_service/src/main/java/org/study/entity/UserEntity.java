@@ -8,7 +8,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -18,6 +17,10 @@ import org.study.entity.util.UserRole;
 
 import java.time.Instant;
 
+/**
+ * Сущность пользователя.
+ * Представляет учетную запись в системе.
+ */
 @Entity
 @Table(name = "users")
 @Getter

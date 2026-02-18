@@ -9,12 +9,22 @@ import org.study.grpc.product.ProductResponse;
 import org.study.grpc.product.ProductServiceGrpc;
 import org.study.service.ProductService;
 
+/**
+ * gRPC-сервис для интеграции с другими микросервисами.
+ * Предоставляет получение информации о продукте по id.
+ */
 @GrpcService
 @RequiredArgsConstructor
 public class ProductGrpcService extends ProductServiceGrpc.ProductServiceImplBase{
 
     private final ProductService productService;
 
+    /**
+     * Возвращает базовую информацию о продукте.
+     *
+     * @param request gRPC-запрос
+     * @param responseObserver observer для ответа
+     */
     public void getProductById(ProductRequest request,
                                StreamObserver<ProductResponse> responseObserver) {
         Product product = productService.findById(request.getId());
@@ -27,5 +37,4 @@ public class ProductGrpcService extends ProductServiceGrpc.ProductServiceImplBas
         responseObserver.onNext(response);
         responseObserver.onCompleted();
     }
-
 }

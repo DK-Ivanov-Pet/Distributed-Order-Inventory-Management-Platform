@@ -10,12 +10,22 @@ import org.study.grpc.inventory.ReserveItemRequest;
 import org.study.grpc.inventory.ReserveItemResponse;
 import org.study.service.StockReservationService;
 
+/**
+ * gRPC-сервис для управления резервированием товаров.
+ * Обеспечивает взаимодействие с внешними сервисами по протоколу gRPC.
+ */
 @GrpcService
 @RequiredArgsConstructor
 public class InventoryGrpcService extends InventoryServiceGrpc.InventoryServiceImplBase {
 
     private final StockReservationService service;
 
+    /**
+     * Резервирует товар по заказу.
+     *
+     * @param request запрос с данными заказа и количеством товара
+     * @param responseObserver наблюдатель для отправки ответа клиенту
+     */
     public void reserveItem(ReserveItemRequest request,
                             StreamObserver<ReserveItemResponse> responseObserver) {
         boolean success = service.reserveItem(request.getOrderId(), request.getProductId(), request.getCount());
@@ -28,6 +38,10 @@ public class InventoryGrpcService extends InventoryServiceGrpc.InventoryServiceI
     }
 
     /**
+     * Отменяет все резервы по указанному заказу.
+     *
+     * @param request запрос с идентификатором заказа
+     * @param responseObserver наблюдатель для завершения вызова
      */
     public void cancelAllReservation(CancelAllReservationRequest request,
                                      StreamObserver<Empty> responseObserver) {

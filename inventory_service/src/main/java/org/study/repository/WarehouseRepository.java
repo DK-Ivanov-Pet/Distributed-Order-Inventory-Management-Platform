@@ -10,10 +10,26 @@ import org.study.entity.util.WarehousStatus;
 
 import java.util.List;
 
+/**
+ * Репозиторий для работы с сущностью Warehouse.
+ */
 public interface WarehouseRepository extends JpaRepository<Warehouse, Long> {
 
+    /**
+     * Возвращает список складов по статусу.
+     *
+     * @param status статус склада
+     * @return список складов
+     */
     List<Warehouse> findAllByStatus(WarehousStatus status);
 
+    /**
+     * Обновляет статус склада по его идентификатору.
+     *
+     * @param id идентификатор склада
+     * @param status новый статус
+     * @return количество обновленных строк
+     */
     @Modifying
     @Transactional
     @Query("UPDATE Warehouse w SET w.status = :status WHERE w.id = :id")

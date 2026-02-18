@@ -12,6 +12,9 @@ import org.study.service.StockReservationService;
 
 import java.util.List;
 
+/**
+ * Реализация сервиса StockReservationService.
+ */
 @Service
 @RequiredArgsConstructor
 public class StockReservationServiceImp implements StockReservationService {
@@ -19,6 +22,11 @@ public class StockReservationServiceImp implements StockReservationService {
     private final StockReservationRepository repository;
     private final InventoryItemService inventoryItemService;
 
+
+    /**
+     * Резервирует товар для заказа.
+     * Создает запись резерва и обновляет количество.
+     */
     @Override
     @Transactional
     public boolean reserveItem(long orderId, long productId, long reserveQuantity) {
@@ -53,6 +61,9 @@ public class StockReservationServiceImp implements StockReservationService {
         return true;
     }
 
+    /**
+     * Отменяет все резервы по заказу и освобождает зарезервированное количество.
+     */
     @Override
     @Transactional
     public void cancelAllReservationByOrderId(long orderId) {

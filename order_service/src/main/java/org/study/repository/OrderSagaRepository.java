@@ -9,10 +9,26 @@ import org.study.entity.Order;
 import org.study.entity.OrderSaga;
 import org.study.entity.util.OrderSagaStatus;
 
+/**
+ * Репозиторий для управления состоянием саги заказа.
+ */
 public interface OrderSagaRepository extends JpaRepository<OrderSaga, Long> {
 
+    /**
+     * Находит сагу по агрегату заказа.
+     *
+     * @param order заказ
+     * @return объект OrderSaga
+     */
     OrderSaga findByOrder(Order order);
 
+    /**
+     * Обновляет статус саги по заказу.
+     *
+     * @param status новый статус
+     * @param order заказ
+     * @return количество обновлённых записей
+     */
     @Modifying
     @Transactional
     @Query("""

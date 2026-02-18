@@ -3,6 +3,9 @@ package org.study.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
+/**
+ * DTO ответа адреса пользователя.
+ */
 @Data
 @AllArgsConstructor
 public class UserAddressDtoRs {

@@ -6,6 +6,9 @@ import org.study.entity.Product;
 
 import java.util.List;
 
+/**
+ * Сервис управления продуктами.
+ */
 public interface ProductService {
 
     ProductDtoRs create(ProductDtoRq dtoRq);

@@ -1,5 +1,8 @@
 package org.study.entity.util;
 
+/**
+ * Тип события заказа.
+ */
 public enum EventType {
     ORDER_CREATED,
     STOCK_RESERVED,

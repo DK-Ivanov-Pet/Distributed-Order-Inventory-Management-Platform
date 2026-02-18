@@ -4,6 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.study.entity.util.DataType;
 
+/**
+ * DTO запроса атрибута продукта.
+ */
 @Data
 @AllArgsConstructor
 public class ProductAttributeDtoRq {

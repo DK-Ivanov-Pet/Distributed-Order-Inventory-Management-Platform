@@ -11,6 +11,7 @@ option java_outer_classname = "UserServiceProto";
 service UserService {
   rpc userExists(UserExistsRequest) returns (UserExistsResponse);
   rpc getDefaultUserAddress(GetUserAddressRequest) returns (GetUserAddressResponse);
+  rpc getUserInfo(GetUserInfoRequest) returns (GetUserInfoResponse);
 }
 
 message UserExistsRequest {
@@ -30,4 +31,13 @@ message GetUserAddressResponse {
   string city = 2;
   string postal_code = 3;
   string country = 4;
+}
+
+message GetUserInfoRequest {
+  int64 user_id = 1;
+}
+
+message GetUserInfoResponse {
+  string email = 1;
+  string name = 2;
 }

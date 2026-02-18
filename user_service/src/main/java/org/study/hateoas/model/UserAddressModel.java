@@ -5,6 +5,9 @@ import lombok.Setter;
 import org.springframework.hateoas.RepresentationModel;
 import org.study.dto.UserAddressDtoRs;
 
+/**
+ * HATEOAS-модель адреса пользователя.
+ */
 @Getter
 @Setter
 public class UserAddressModel extends RepresentationModel<UserAddressModel> {

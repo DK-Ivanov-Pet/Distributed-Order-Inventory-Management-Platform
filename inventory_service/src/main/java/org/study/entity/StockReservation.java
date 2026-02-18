@@ -21,6 +21,10 @@ import org.study.entity.util.ReservationStatus;
 
 import java.time.Instant;
 
+/**
+ * Сущность резервирования товара.
+ * Отражает резерв определенного количества товара под заказ.
+ */
 @Entity
 @Table(name = "stock_reservation")
 @Getter

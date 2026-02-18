@@ -20,6 +20,9 @@ import org.study.service.UserAddressService;
 
 import java.util.List;
 
+/**
+ * REST-контроллер управления адресами пользователей.
+ */
 @RestController
 @RequestMapping("/address")
 @RequiredArgsConstructor
@@ -28,18 +31,35 @@ public class UserAddressController {
     private final UserAddressService service;
     private final UserAddressModelAssembler assembler;
 
+    /**
+     * Добавляет новый адрес пользователю.
+     *
+     * @param dto входные данные адреса
+     * @return созданный адрес
+     */
     @PostMapping
     public ResponseEntity<UserAddressModel> create(@RequestBody UserAddressDtoRq dto) {
         UserAddressDtoRs dtoRs = service.add(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(assembler.toModel(dtoRs));
     }
 
+    /**
+     * Удаляет адрес по идентификатору.
+     *
+     * @param id идентификатор адреса
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<RepresentationModel<?>> delete(@PathVariable long id) {
         service.delete(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).body(assembler.toOperation());
     }
 
+    /**
+     * Возвращает список адресов пользователя.
+     *
+     * @param id идентификатор пользователя
+     * @return список адресов
+     */
     @GetMapping("/{id}")
     public ResponseEntity<CollectionModel<UserAddressModel>> getAllUserAddressesById(@PathVariable long id) {
         List<UserAddressDtoRs> addresses = service.getAllByUserId(id);

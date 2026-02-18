@@ -10,13 +10,21 @@ import org.study.repository.OrderSagaRepository;
 import org.study.service.OrderSagaService;
 import org.study.util.exception.OrderSagaNotFoundException;
 
+/**
+ * Сервис управления сагой заказа.
+ * Отвечает за создание и изменение состояния саги.
+ */
 @Service
 @RequiredArgsConstructor
 public class OrderSagaServiceImp implements OrderSagaService {
 
     private final OrderSagaRepository repository;
 
-
+    /**
+     * Создает новую сагу для заказа.
+     *
+     * @param order агрегат заказа
+     */
     @Override
     @Transactional(value = Transactional.TxType.REQUIRED)
     public void create(Order order) {
@@ -24,11 +32,24 @@ public class OrderSagaServiceImp implements OrderSagaService {
         repository.save(saga);
     }
 
+    /**
+     * Находит сагу по заказу.
+     *
+     * @param order агрегат заказа
+     * @return OrderSaga
+     */
     @Override
     public OrderSaga findByOrder(Order order) {
         return repository.findByOrder(order);
     }
 
+    /**
+     * Изменяет статус саги по заказу.
+     *
+     * @param status новый статус
+     * @param order заказ
+     * @throws OrderSagaNotFoundException если сага не найдена
+     */
     @Override
     public void changeStatusByOrder(OrderSagaStatus status, Order order) {
         int success = repository.changeStatusByOrder(status, order);

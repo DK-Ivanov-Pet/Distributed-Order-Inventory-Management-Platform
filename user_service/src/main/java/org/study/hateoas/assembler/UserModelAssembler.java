@@ -9,12 +9,20 @@ import org.study.dto.UserDtoRs;
 import org.study.hateoas.link.UserLinkFactory;
 import org.study.hateoas.model.UserModel;
 
+/**
+ * Ассемблер HATEOAS-моделей пользователей.
+ */
 @Component
 @RequiredArgsConstructor
 public class UserModelAssembler implements RepresentationModelAssembler<UserDtoRs, UserModel> {
 
     private final UserLinkFactory linkFactory;
 
+    /**
+     * Создаёт модель операции с набором ссылок.
+     *
+     * @return модель со ссылками
+     */
     public RepresentationModel<?> toOperation() {
         RepresentationModel<?> model = new RepresentationModel<>();
 
@@ -26,6 +34,12 @@ public class UserModelAssembler implements RepresentationModelAssembler<UserDtoR
         return model;
     }
 
+    /**
+     * Преобразует DTO пользователя в модель.
+     *
+     * @param entity DTO пользователя
+     * @return модель пользователя
+     */
     @Override
     public UserModel toModel(UserDtoRs entity) {
         UserModel userModel = new UserModel(entity);
@@ -38,6 +52,12 @@ public class UserModelAssembler implements RepresentationModelAssembler<UserDtoR
         return userModel;
     }
 
+    /**
+     * Преобразует список DTO в коллекционную модель.
+     *
+     * @param entities список DTO
+     * @return коллекционная модель
+     */
     @Override
     public CollectionModel<UserModel> toCollectionModel(Iterable<? extends UserDtoRs> entities) {
         CollectionModel<UserModel> models = RepresentationModelAssembler.super.toCollectionModel(entities);

@@ -13,6 +13,9 @@ import org.study.util.exception.ItemNotFoundException;
 
 import java.util.List;
 
+/**
+ * Реализация сервиса InventoryItemService.
+ */
 @Service
 @RequiredArgsConstructor
 public class InventoryItemServiceImp implements InventoryItemService {
@@ -21,6 +24,9 @@ public class InventoryItemServiceImp implements InventoryItemService {
     private final WarehouseService warehouseService;
     private final InventoryItemMapper mapper;
 
+    /**
+     * Создает новую складскую позицию и привязывает ее к складу.
+     */
     @Override
     public InventoryItemDtoRs create(InventoryItemDtoRq dto) {
         InventoryItem item = repository.save(mapper.toEntity(dto));
@@ -28,6 +34,9 @@ public class InventoryItemServiceImp implements InventoryItemService {
         return mapper.toDto(item);
     }
 
+    /**
+     * Возвращает все складские позиции.
+     */
     @Override
     public List<InventoryItemDtoRs> findAll() {
         return repository.findAll().stream()
@@ -35,16 +44,25 @@ public class InventoryItemServiceImp implements InventoryItemService {
                 .toList();
     }
 
+    /**
+     * Находит позицию по идентификатору товара.
+     */
     @Override
     public InventoryItem findByProductId(long productId) {
         return repository.findFirstByProductId(productId).orElseThrow(ItemNotFoundException::new);
     }
 
+    /**
+     * Увеличивает зарезервированное количество товара.
+     */
     @Override
     public void reserveItem(long id, long count) {
         repository.increaseReservedQuantity(id, count);
     }
 
+    /**
+     * Уменьшает зарезервированное количество товара.
+     */
     @Override
     public void cancelReservation(long id, long count) {
         repository.safeDecreaseReservedQuantity(id, count);

@@ -3,6 +3,9 @@ package org.study.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
+/**
+ * DTO запроса на создание адреса пользователя.
+ */
 @Data
 @AllArgsConstructor
 public class UserAddressDtoRq {

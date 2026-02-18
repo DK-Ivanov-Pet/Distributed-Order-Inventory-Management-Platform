@@ -18,6 +18,10 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
 
+/**
+ * Сущность адреса пользователя.
+ * Связана с пользователем отношением ManyToOne.
+ */
 @Entity
 @Table(name = "user_address")
 @Getter

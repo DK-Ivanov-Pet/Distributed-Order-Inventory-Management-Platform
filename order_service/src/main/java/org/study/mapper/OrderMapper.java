@@ -6,14 +6,22 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.study.dto.OrderDtoRq;
 import org.study.dto.OrderDtoRs;
-import org.study.dto.OrderItemDtoRq;
 import org.study.dto.OrderItemDtoRs;
 import org.study.entity.Order;
 import org.study.entity.OrderItem;
 
+/**
+ * Маппер для преобразования между сущностями заказа и DTO.
+ */
 @Mapper(componentModel = "spring")
 public interface OrderMapper {
 
+    /**
+     * Преобразует DTO создания заказа в сущность Order.
+     *
+     * @param dto данные запроса
+     * @return сущность Order
+     */
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "status", expression = "java(OrderStatus.CREATED)")
     @Mapping(target = "totalAmount", ignore = true)
@@ -24,11 +32,12 @@ public interface OrderMapper {
     @Mapping(target = "cancellationReason", ignore = true)
     Order toEntity(OrderDtoRq dto);
 
-//    @Mapping(target = "id", ignore = true)
-//    @Mapping(target = "order", ignore = true)
-////    @Mapping(target = "totalPrice", expression = "java(dto.getUnitPrice().multiply(java.math.BigDecimal.valueOf(dto.getQuantity())))")
-//    OrderItem toEntity(OrderItemDtoRq dto);
-
+    /**
+     * Преобразует сущность Order в DTO ответа.
+     *
+     * @param entity сущность заказа
+     * @return DTO заказа
+     */
     @Mapping(source = "customerId", target = "customerId")
     @Mapping(source = "totalAmount", target = "totalAmount")
     @Mapping(source = "currency", target = "currency")
@@ -36,13 +45,22 @@ public interface OrderMapper {
     @Mapping(target = "address", ignore = true)
     OrderDtoRs toDto(Order entity);
 
+    /**
+     * Преобразует сущность OrderItem в DTO.
+     *
+     * @param entity сущность позиции заказа
+     * @return DTO позиции
+     */
     @Mapping(source = "productName", target = "productName")
     @Mapping(source = "unitPrice", target = "unitPrice")
     @Mapping(source = "quantity", target = "quantity")
     OrderItemDtoRs toDto(OrderItem entity);
 
-    // -------- Post-processing --------
-
+    /**
+     * Связывает позиции заказа с родительским заказом после маппинга.
+     *
+     * @param order заказ
+     */
     @AfterMapping
     default void linkItems(@MappingTarget Order order) {
         if (order.getItems() != null) {

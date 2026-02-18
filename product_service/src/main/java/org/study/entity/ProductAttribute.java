@@ -17,6 +17,10 @@ import org.study.entity.util.DataType;
 
 import java.time.Instant;
 
+/**
+ * Сущность атрибута продукта.
+ * Используется для расширяемых характеристик товара.
+ */
 @Entity
 @Table(name = "attribute")
 @Getter

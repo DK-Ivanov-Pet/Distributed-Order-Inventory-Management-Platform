@@ -1,5 +1,19 @@
 package org.study.entity.util;
 
+/**
+ * Статусы резервирования товара.
+ */
 public enum ReservationStatus {
-    PENDING, CONFIRMED, RELEASED, CANCELLED;
+
+    /** Резерв создан, но не подтвержден. */
+    PENDING,
+
+    /** Резерв подтвержден. */
+    CONFIRMED,
+
+    /** Резерв освобожден. */
+    RELEASED,
+
+    /** Резерв отменен. */
+    CANCELLED;
 }

@@ -1,10 +1,13 @@
 package org.study.dto;
 
-import jakarta.persistence.Column;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.study.entity.util.WarehousStatus;
 
+/**
+ * DTO с данными о складе.
+ * Используется для передачи информации клиенту.
+ */
 @Data
 @AllArgsConstructor
 public class WareHouseDtoRs {

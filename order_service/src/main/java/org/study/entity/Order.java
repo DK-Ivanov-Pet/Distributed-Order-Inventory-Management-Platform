@@ -24,6 +24,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Сущность заказа.
+ * Хранит информацию о клиенте, статусе и позициях заказа.
+ */
 @Entity
 @Table(name = "orders")
 @Getter
@@ -74,17 +78,32 @@ public class Order {
         this.items = items;
     }
 
+    /**
+     * Устанавливает причину отмены заказа.
+     * Также фиксирует время отмены.
+     *
+     * @param cancellationReason причина отмены
+     */
     public void setCancellationReason(String cancellationReason) {
         this.cancellationReason = cancellationReason;
         if (cancelledAt == null) {
             this.cancelledAt = Instant.now();
         }
     }
-
+    /**
+     * Устанавливает список позиций заказа.
+     *
+     * @param items список позиций
+     */
     public void setItems(List<OrderItem> items) {
         items.forEach(this::addItem);
     }
 
+    /**
+     * Добавляет позицию к заказу.
+     *
+     * @param item позиция заказа
+     */
     public void addItem(OrderItem item) {
         if (this.items == null) {
             this.items = new ArrayList<>();
@@ -93,6 +112,11 @@ public class Order {
         item.setOrder(this);
     }
 
+    /**
+     * Удаляет позицию из заказа.
+     *
+     * @param item позиция заказа
+     */
     public void removeItem(OrderItem item) {
         this.items.remove(item);
         item.setOrder(null);

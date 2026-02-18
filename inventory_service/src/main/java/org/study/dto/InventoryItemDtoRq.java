@@ -2,8 +2,11 @@ package org.study.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import org.study.entity.Warehouse;
 
+/**
+ * DTO для создания позиции склада.
+ * Содержит данные о товаре, складе и пороге пополнения.
+ */
 @Data
 @AllArgsConstructor
 public class InventoryItemDtoRq {

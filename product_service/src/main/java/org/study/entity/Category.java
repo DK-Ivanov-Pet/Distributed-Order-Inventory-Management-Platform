@@ -14,6 +14,10 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
 
+/**
+ * Сущность категории продукта.
+ * Представляет бизнес-классификацию товаров.
+ */
 @Entity
 @Table(name = "category")
 @Getter

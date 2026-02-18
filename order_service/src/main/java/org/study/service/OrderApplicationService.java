@@ -5,6 +5,9 @@ import org.study.dto.OrderDtoRs;
 
 import java.util.List;
 
+/**
+ * Application Service для управления заказами.
+ */
 public interface OrderApplicationService {
 
     OrderDtoRs create(OrderDtoRq dto);
@@ -14,5 +17,4 @@ public interface OrderApplicationService {
     List<OrderDtoRs> findAll();
 
     void cancelById(long id);
-
 }

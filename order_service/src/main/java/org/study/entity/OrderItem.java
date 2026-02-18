@@ -16,6 +16,10 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 
+/**
+ * Сущность позиции заказа.
+ * Содержит информацию о товаре и его количестве.
+ */
 @Entity
 @Table(name = "order_item")
 @Getter

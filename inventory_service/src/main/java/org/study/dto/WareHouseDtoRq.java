@@ -4,6 +4,10 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.study.entity.util.WarehousStatus;
 
+/**
+ * DTO для создания склада.
+ * Содержит основные параметры склада.
+ */
 @Data
 @AllArgsConstructor
 public class WareHouseDtoRq {

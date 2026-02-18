@@ -6,7 +6,9 @@ spring:
     name: notification-service
 
   config:
-    import: "optional:configserver:"
+    import:
+      - "optional:configserver:"
+      - file:./secret.properties
 
   cloud:
     config:
@@ -14,6 +16,10 @@ spring:
         enabled: true
         service-id: config-server
       fail-fast: true
+
+  mail:
+    username: ${EMAIL}
+    password: ${PASSWORD}
 
 eureka:
   client:

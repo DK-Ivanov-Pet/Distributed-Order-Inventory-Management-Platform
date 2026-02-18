@@ -15,6 +15,9 @@ import org.study.util.exception.WarehouseNotFoundException;
 
 import java.util.List;
 
+/**
+ * Реализация сервиса WarehouseService.
+ */
 @Service
 @RequiredArgsConstructor
 public class WarehouseServiceImp implements WarehouseService {
@@ -22,7 +25,9 @@ public class WarehouseServiceImp implements WarehouseService {
     private final WarehouseRepository repository;
     private final WarehouseMapper mapper;
 
-
+    /**
+     * Создает новый склад.
+     */
     @Override
     @Transactional
     public WareHouseDtoRs create(WareHouseDtoRq dto) {
@@ -31,6 +36,9 @@ public class WarehouseServiceImp implements WarehouseService {
         return mapper.toDto(entity);
     }
 
+    /**
+     * Возвращает список всех складов.
+     */
     @Override
     public List<WareHouseDtoRs> findAll() {
         return repository.findAll().stream()
@@ -38,6 +46,9 @@ public class WarehouseServiceImp implements WarehouseService {
                 .toList();
     }
 
+    /**
+     * Возвращает список активных складов.
+     */
     @Override
     public List<WareHouseDtoRs> findAllActive() {
         return repository.findAllByStatus(WarehousStatus.ACTIVE).stream()
@@ -45,6 +56,9 @@ public class WarehouseServiceImp implements WarehouseService {
                 .toList();
     }
 
+    /**
+     * Изменяет статус склада.
+     */
     @Override
     public void changeStatus(long id, WarehousStatus status) {
         int success = repository.updateStatusById(id, status);
@@ -53,6 +67,9 @@ public class WarehouseServiceImp implements WarehouseService {
         }
     }
 
+    /**
+     * Добавляет складскую позицию к складу.
+     */
     @Override
     @Transactional
     public void addItem(InventoryItem item, long warehouseId) {

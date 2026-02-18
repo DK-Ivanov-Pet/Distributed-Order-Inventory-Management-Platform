@@ -18,6 +18,10 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
 
+/**
+ * Сущность складской позиции.
+ * Хранит информацию о количестве товара на конкретном складе.
+ */
 @Entity
 @Table(name = "inventory_item")
 @Getter

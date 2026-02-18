@@ -17,6 +17,10 @@ import org.study.service.WarehouseService;
 
 import java.util.List;
 
+/**
+ * REST-контроллер для управления складами.
+ * Позволяет создавать склады, получать их список и изменять статус.
+ */
 @RestController
 @RequestMapping("/warehouses")
 @RequiredArgsConstructor
@@ -24,24 +28,47 @@ public class WarehouseController {
 
     private final WarehouseService warehouseService;
 
+    /**
+     * Создает новый склад.
+     *
+     * @param dtoRq данные для создания склада
+     * @return созданный склад
+     */
     @PostMapping
     public ResponseEntity<WareHouseDtoRs> create(@RequestBody WareHouseDtoRq dtoRq) {
         WareHouseDtoRs dtoRs = warehouseService.create(dtoRq);
         return ResponseEntity.status(HttpStatus.CREATED).body(dtoRs);
     }
 
+    /**
+     * Возвращает список всех складов.
+     *
+     * @return список складов
+     */
     @GetMapping
     public ResponseEntity<List<WareHouseDtoRs>> getAll() {
         List<WareHouseDtoRs> all = warehouseService.findAll();
         return ResponseEntity.ok(all);
     }
 
+    /**
+     * Возвращает список только активных складов.
+     *
+     * @return список активных складов
+     */
     @GetMapping("/active")
     public ResponseEntity<List<WareHouseDtoRs>> getAllActive() {
         List<WareHouseDtoRs> allActive = warehouseService.findAllActive();
         return ResponseEntity.ok(allActive);
     }
 
+    /**
+     * Изменяет статус склада.
+     *
+     * @param id идентификатор склада
+     * @param status новый статус склада
+     * @return пустой ответ при успешном обновлении
+     */
     @PatchMapping("/{id}")
     public ResponseEntity<Void> changeStatus(@PathVariable long id, @RequestBody WarehousStatus status) {
         warehouseService.changeStatus(id, status);
